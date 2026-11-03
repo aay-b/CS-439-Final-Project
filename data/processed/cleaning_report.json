@@ -1,0 +1,51 @@
+{
+  "steps": [
+    {
+      "step": "raw rows",
+      "rows_after": 586672
+    },
+    {
+      "step": "drop missing names",
+      "rows_after": 586601
+    },
+    {
+      "step": "drop zero tempo",
+      "rows_after": 586273
+    },
+    {
+      "step": "keep durations 0.5-15 min",
+      "rows_after": 584005
+    },
+    {
+      "step": "drop speechiness > 0.66",
+      "rows_after": 561855
+    },
+    {
+      "step": "deduplicate by name + artists (keep earliest)",
+      "rows_after": 495026
+    },
+    {
+      "step": "keep years 1921-2020",
+      "rows_after": 490733
+    }
+  ],
+  "clean_tracks": 490733,
+  "years": [
+    1922,
+    2020
+  ],
+  "low_sample_years": [
+    1922,
+    1923,
+    1924,
+    1925,
+    1926,
+    1927,
+    1931,
+    1932,
+    1934,
+    1936,
+    1943
+  ],
+  "songs_sample_rows": 14850
+}
