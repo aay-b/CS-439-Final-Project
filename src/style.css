@@ -36,3 +36,19 @@ h1 {
 .axis line {
     stroke: #ccc;
 }
+
+
+#feature-select {
+    margin: 15px 0 20px 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+}
+
+#timeline label {
+    font-size: 14px;
+    font-weight: 600;
+}
