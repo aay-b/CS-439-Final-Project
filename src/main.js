@@ -105,6 +105,87 @@ function drawTimeline(years, feature, features) {
         .attr("stroke", "#2563eb")
         .attr("stroke-width", 2.5)
         .attr("d", line);
+    
+    const focus = chart.append("g")
+        .style("display", "none");
+
+    focus.append("line")
+        .attr("stroke", "#666")
+        .attr("stroke-dasharray", "4,4")
+        .attr("y1", 0)
+        .attr("y2", plotHeight);
+
+    focus.append("circle")
+        .attr("r", 5)
+        .attr("fill", "#2563eb")
+        .attr("stroke", "white")
+        .attr("stroke-width", 2);
+
+    const tooltip = d3.select("#timeline-tooltip");
+
+    const bisectYear = d3.bisector(d => d.year).center;
+
+    const overlay = chart.append("rect")
+        .attr("width", chartWidth)
+        .attr("height", plotHeight)
+        .attr("fill", "transparent")
+        .style("cursor", "crosshair")
+        .on("mouseenter", function () {
+            focus.style("display", null);
+            tooltip.style("display", "block");
+        })
+        .on("mousemove", function (event) {
+            const [mouseX] = d3.pointer(event, this);
+
+            const index = bisectYear(years, xScale.invert(mouseX));
+            const d = years[index];
+
+            const x = xScale(d.year);
+            const y = yScale(d.median[feature]);
+
+            focus.attr("transform", `translate(${x}, 0)`);
+
+            focus.select("line")
+                .attr("x1", 0)
+                .attr("x2", 0);
+
+            focus.select("circle")
+                .attr("cx", 0)
+                .attr("cy", y);
+
+            const sampleStatus = d.low_sample
+                ? '<span class="low-sample">Low sample size</span>'
+                : "Sample size sufficient";
+
+            tooltip.html(`
+                <strong>${d.year}</strong><br>
+                ${features[feature].label}: ${d.median[feature]}<br>
+                Q1: ${d.q1[feature]}<br>
+                Q3: ${d.q3[feature]}<br>
+                Tracks: ${d3.format(",")(d.n)}<br>
+                ${sampleStatus}
+            `);
+
+            const tooltipWidth = 210;
+            const tooltipHeight = 145;
+
+            const left = event.clientX + tooltipWidth + 20 > window.innerWidth
+                ? event.clientX - tooltipWidth - 15
+                : event.clientX + 15;
+
+            const top = event.clientY + tooltipHeight + 20 > window.innerHeight
+                ? event.clientY - tooltipHeight - 15
+                : event.clientY + 15;
+
+            tooltip
+                .style("left", `${left}px`)
+                .style("top", `${top}px`);
+        })
+        .on("mouseleave", function () {
+            focus.style("display", "none");
+            tooltip.style("display", "none");
+        });
+
 
     const barScale = d3.scaleBand()
         .domain(years.map(d => d.year))

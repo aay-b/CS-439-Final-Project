@@ -52,3 +52,27 @@ h1 {
     font-size: 14px;
     font-weight: 600;
 }
+
+
+#timeline-tooltip {
+    position: fixed;
+    display: none;
+    background: #222;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    pointer-events: none;
+    z-index: 1000;
+    min-width: 180px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#timeline-tooltip strong {
+    font-size: 15px;
+}
+
+#timeline-tooltip .low-sample {
+    color: #fbbf24;
+}
