@@ -218,6 +218,46 @@ function drawTimeline(years, feature, features) {
         .attr("fill", "#9ca3af")
         .attr("opacity", d => d.low_sample ? 0.25 : 0.8);
 
+    
+    const rangeLabel = chart.append("text")
+        .attr("x", chartWidth)
+        .attr("y", stripTop - 8)
+        .attr("text-anchor", "end")
+        .attr("font-size", 11)
+        .attr("fill", "#2563eb")
+        .text("Drag to select years");
+
+    const brush = d3.brushX()
+        .extent([
+            [0, 0],
+            [chartWidth, stripHeight]
+        ])
+        .on("end", function (event) {
+            if (!event.selection) {
+                rangeLabel.text("Drag to select years");
+                return;
+            }
+
+            const [start, end] = event.selection.map(xScale.invert);
+
+            const startYear = Math.round(start);
+            const endYear = Math.round(end);
+
+            rangeLabel.text(`${startYear}–${endYear}`);
+
+            console.log("Selected year range:", startYear, endYear);
+
+            window.dispatchEvent(new CustomEvent("yearrangechange", {
+                detail: { startYear, endYear }
+            }));
+        });
+
+    chart.append("g")
+        .attr("class", "brush")
+        .attr("transform", `translate(0, ${stripTop})`)
+        .call(brush);
+
+
     chart.append("text")
         .attr("x", chartWidth / 2)
         .attr("y", chartHeight + 50)

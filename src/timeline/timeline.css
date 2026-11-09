@@ -1,0 +1,17 @@
+
+.brush .selection {
+    fill: #2563eb;
+    fill-opacity: 0.18;
+    stroke: #2563eb;
+    stroke-width: 1.5px;
+}
+
+.brush .handle {
+    fill: #2563eb;
+    stroke: white;
+    stroke-width: 1px;
+}
+
+.brush .overlay {
+    cursor: crosshair;
+}
