@@ -217,8 +217,7 @@ function drawTimeline(years, feature, features) {
         .attr("height", d => countScale(d.n))
         .attr("fill", "#9ca3af")
         .attr("opacity", d => d.low_sample ? 0.25 : 0.8);
-
-    
+        
     const rangeLabel = chart.append("text")
         .attr("x", chartWidth)
         .attr("y", stripTop - 8)
@@ -235,6 +234,14 @@ function drawTimeline(years, feature, features) {
         .on("end", function (event) {
             if (!event.selection) {
                 rangeLabel.text("Drag to select years");
+
+                d3.select("#selected-range")
+                    .text("No years selected");
+
+                window.dispatchEvent(new CustomEvent("yearrangechange", {
+                    detail: { startYear: null, endYear: null }
+                }));
+
                 return;
             }
 
@@ -245,18 +252,23 @@ function drawTimeline(years, feature, features) {
 
             rangeLabel.text(`${startYear}–${endYear}`);
 
-            console.log("Selected year range:", startYear, endYear);
+            d3.select("#selected-range")
+                .text(`Selected: ${startYear}–${endYear}`);
 
             window.dispatchEvent(new CustomEvent("yearrangechange", {
                 detail: { startYear, endYear }
             }));
         });
 
-    chart.append("g")
+    const brushGroup = chart.append("g")
         .attr("class", "brush")
         .attr("transform", `translate(0, ${stripTop})`)
         .call(brush);
 
+    d3.select("#reset-brush")
+        .on("click", function () {
+            brushGroup.call(brush.move, null);
+        });
 
     chart.append("text")
         .attr("x", chartWidth / 2)
