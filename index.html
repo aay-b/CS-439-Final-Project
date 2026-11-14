@@ -9,23 +9,47 @@
 </head>
 <body>
     <div id="app">
-        <h1>How Music Has Changed (1921–2020)</h1>
-        <p>Explore how the sound of music has evolved over the last century.</p>
+        <header class="page-header">
+            <div class="eyebrow">SPOTIFY DATA EXPLORATION · 1921—2020</div>
+            <h1>How Music Has Changed</h1>
+            <p class="page-description">
+                A century of recorded music, explored through the sounds,
+                moods and characteristics of over 490,000 tracks.
+            </p>
+        </header>
 
-        <div id="timeline">
-            <h2 id="timeline-title">Energy Over Time</h2>
+        <main>
+            <section id="timeline">
+                <div class="timeline-header">
+                    <div>
+                        <div class="section-label">01 / CENTURY OVERVIEW</div>
+                        <h2 id="timeline-title">Energy Over Time</h2>
+                        <p class="timeline-description">
+                            Explore how musical characteristics have evolved
+                            from 1922 to 2020.
+                        </p>
+                    </div>
+                    <div class="feature-control">
+                        <label for="feature-select">AUDIO FEATURE</label>
+                        <select id="feature-select"></select>
+                    </div>
+                </div>
 
-            <label for="feature-select">Select audio feature:</label>
-            <select id="feature-select"></select>
-            <div id="timeline-controls">
-                <span id="selected-range">No years selected</span>
-                <button id="reset-brush">Reset selection</button>
-            </div>
+                <div id="timeline-controls">
+                    <span id="selected-range">No years selected</span>
+                    <button id="reset-brush">Reset selection</button>
+                </div>
 
-            <svg id="timeline-chart"></svg>
-            <div id="timeline-tooltip"></div>
-        </div>
+                <svg id="timeline-chart"></svg>
+                <div id="timeline-tooltip"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>DATA SOURCE: SPOTIFY DATASET 1921–2020 · KAGGLE</p>
+        </footer>
     </div>
+
     <script type="module" src="src/main.js"></script>
 </body>
 </html>

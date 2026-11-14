@@ -91,8 +91,8 @@ function drawTimeline(years, feature, features) {
 
     chart.append("path")
         .datum(years)
-        .attr("fill", "#93c5fd")
-        .attr("opacity", 0.4)
+        .attr("fill", "#a8b99a")
+        .attr("opacity", 0.35)
         .attr("d", area);
 
     const line = d3.line()
@@ -102,8 +102,10 @@ function drawTimeline(years, feature, features) {
     chart.append("path")
         .datum(years)
         .attr("fill", "none")
-        .attr("stroke", "#2563eb")
-        .attr("stroke-width", 2.5)
+        .attr("stroke", "#526b45")
+        .attr("stroke-width", 2.8)
+        .attr("stroke-linejoin", "round")
+        .attr("stroke-linecap", "round")
         .attr("d", line);
     
     const focus = chart.append("g")
@@ -117,7 +119,7 @@ function drawTimeline(years, feature, features) {
 
     focus.append("circle")
         .attr("r", 5)
-        .attr("fill", "#2563eb")
+        .attr("fill", "#526b45")
         .attr("stroke", "white")
         .attr("stroke-width", 2);
 
