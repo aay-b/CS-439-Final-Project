@@ -209,3 +209,131 @@ footer {
         letter-spacing: -1.5px;
     }
 }
+
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid #dedfd8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #454a40;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#theme-toggle:hover {
+    background: #eff2eb;
+    border-color: #cbd2c3;
+}
+
+#theme-icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
+@media (max-width: 500px) {
+    .header-top {
+        align-items: flex-start;
+    }
+
+    #theme-toggle {
+        flex-shrink: 0;
+    }
+}
+
+
+body.dark-mode {
+    background: #171a17;
+    color: #e8ebe5;
+}
+
+.dark-mode .eyebrow,
+.dark-mode .section-label,
+.dark-mode .timeline-description,
+.dark-mode .page-description {
+    color: #a0a99a;
+}
+
+.dark-mode #timeline {
+    background: #222722;
+    border-color: #343c33;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.dark-mode #theme-toggle {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+.dark-mode #theme-toggle:hover {
+    background: #354034;
+}
+
+.dark-mode #feature-select {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+.dark-mode #reset-brush {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+.dark-mode #reset-brush:hover {
+    background: #354034;
+}
+
+.dark-mode #timeline-controls,
+.dark-mode #selected-range {
+    color: #a0a99a;
+}
+
+.dark-mode footer {
+    color: #777f73;
+}
+
+
+.dark-mode #timeline-chart text {
+    fill: #d0d8ca;
+}
+
+.dark-mode #timeline-chart .axis text {
+    fill: #aeb8a6;
+}
+
+.dark-mode #timeline-chart .axis path,
+.dark-mode #timeline-chart .axis line {
+    stroke: #596456;
+}
+
+.dark-mode #timeline-chart .brush .selection {
+    fill: #a7c58e;
+    stroke: #c1d8ad;
+}
+
+.dark-mode #timeline-chart .brush .handle {
+    fill: #c1d8ad;
+    stroke: #222722;
+}
+
+.dark-mode #timeline-tooltip {
+    background: #354034;
+    color: #ffffff;
+    border: 1px solid #53634d;
+}
+

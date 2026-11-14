@@ -92,7 +92,7 @@ function drawTimeline(years, feature, features) {
     chart.append("path")
         .datum(years)
         .attr("fill", "#a8b99a")
-        .attr("opacity", 0.35)
+        .attr("opacity", 0.42)
         .attr("d", area);
 
     const line = d3.line()
@@ -102,7 +102,7 @@ function drawTimeline(years, feature, features) {
     chart.append("path")
         .datum(years)
         .attr("fill", "none")
-        .attr("stroke", "#526b45")
+        .attr("stroke", "#a7c58e")
         .attr("stroke-width", 2.8)
         .attr("stroke-linejoin", "round")
         .attr("stroke-linecap", "round")
@@ -119,7 +119,7 @@ function drawTimeline(years, feature, features) {
 
     focus.append("circle")
         .attr("r", 5)
-        .attr("fill", "#526b45")
+        .attr("fill", "#a7c58e")
         .attr("stroke", "white")
         .attr("stroke-width", 2);
 
@@ -288,5 +288,35 @@ function drawTimeline(years, feature, features) {
     d3.select("#timeline-title")
         .text(`${features[feature].label} Over Time`);
 }
+
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = document.querySelector("#theme-icon");
+const themeLabel = document.querySelector("#theme-label");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+    themeLabel.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    localStorage.setItem("theme", theme);
+}
+
+const savedTheme = localStorage.getItem("theme") || "light";
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+    const newTheme = document.body.classList.contains("dark-mode")
+        ? "light"
+        : "dark";
+
+    applyTheme(newTheme);
+});
 
 loadData();
