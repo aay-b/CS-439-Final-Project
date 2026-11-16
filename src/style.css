@@ -337,3 +337,36 @@ body.dark-mode {
     border: 1px solid #53634d;
 }
 
+
+.timeline-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#reset-zoom {
+    padding: 8px 12px;
+    border: 1px solid #e2e4dc;
+    border-radius: 6px;
+    background: #fafbf8;
+    color: #555b50;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#reset-zoom:hover {
+    background: #eff2eb;
+    border-color: #cbd2c3;
+}
+
+.dark-mode #reset-zoom {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+.dark-mode #reset-zoom:hover {
+    background: #354034;
+}
+
