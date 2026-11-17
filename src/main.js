@@ -230,6 +230,20 @@ function drawTimeline(years, feature, features) {
                 .call(zoom.transform, d3.zoomIdentity);
         });
 
+        d3.select("#zoom-in")
+            .on("click", function () {
+                overlay.transition()
+                    .duration(250)
+                    .call(zoom.scaleBy, 1.5);
+            });
+
+        d3.select("#zoom-out")
+            .on("click", function () {
+                overlay.transition()
+                    .duration(250)
+                    .call(zoom.scaleBy, 1 / 1.5);
+            });
+
 
     const barScale = d3.scaleBand()
         .domain(years.map(d => d.year))

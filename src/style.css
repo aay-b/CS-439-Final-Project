@@ -344,6 +344,11 @@ body.dark-mode {
     gap: 10px;
 }
 
+#zoom-in,
+#zoom-out {
+    cursor: pointer;
+}
+
 #reset-zoom {
     padding: 8px 12px;
     border: 1px solid #e2e4dc;
