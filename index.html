@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Through the Decades</title>
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="src/timeline/timeline.css">
+</head>
+<body>
+    <div id="app">
+        <header class="page-header">
+            <div class="header-top">
+                <div class="eyebrow">SPOTIFY DATA EXPLORATION · 1921—2020</div>
+                <button id="theme-toggle" aria-label="Switch to dark mode">
+                    <span id="theme-icon">☾</span>
+                    <span id="theme-label">Dark mode</span>
+                </button>
+            </div>
+            <h1>How Music Has Changed</h1>
+            <p class="page-description">
+                A century of recorded music, explored through the sounds,
+                moods and characteristics of over 490,000 tracks.
+            </p>
+        </header>
+
+        <main>
+            <section id="timeline">
+                <div class="timeline-header">
+                    <div>
+                        <div class="section-label">01 / CENTURY OVERVIEW</div>
+                        <h2 id="timeline-title">Energy Over Time</h2>
+                        <p class="timeline-description">
+                            Explore how musical characteristics have evolved
+                            from 1922 to 2020.
+                        </p>
+                    </div>
+                    <div class="feature-control">
+                        <label for="feature-select">AUDIO FEATURE</label>
+                        <select id="feature-select"></select>
+                    </div>
+                </div>
+
+                <div id="timeline-controls">
+                    <span id="selected-range">No years selected</span>
+                    <div class="timeline-actions">
+                        <button id="zoom-in" aria-label="Zoom in">+</button>
+                        <button id="zoom-out" aria-label="Zoom out">−</button>
+                        <button id="reset-zoom">Reset zoom</button>
+                        <button id="reset-brush">Reset selection</button>
+                    </div>
+                </div>
+
+                <svg id="timeline-chart"></svg>
+                <div id="timeline-tooltip"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>DATA SOURCE: SPOTIFY DATASET 1921–2020 · KAGGLE</p>
+        </footer>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

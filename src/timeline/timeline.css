@@ -1,0 +1,22 @@
+.brush .selection {
+    fill: #8b9b7d;
+    fill-opacity: 0.22;
+    stroke: #718464;
+    stroke-width: 1.5px;
+}
+
+.brush .handle {
+    fill: #718464;
+    stroke: #ffffff;
+    stroke-width: 1px;
+}
+
+.brush .overlay {
+    cursor: crosshair;
+}
+
+#selected-range {
+    font-size: 12px;
+    color: #777d70;
+    font-weight: 600;
+}

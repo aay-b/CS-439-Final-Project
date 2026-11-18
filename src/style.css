@@ -1,0 +1,377 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 56px 6%;
+    background: #f7f7f4;
+    color: #20231f;
+}
+
+#app {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.page-header {
+    max-width: 850px;
+    margin: 0 auto 54px;
+}
+
+.eyebrow,
+.section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #777d70;
+}
+
+.page-header h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    letter-spacing: -2.5px;
+    line-height: 1.08;
+    margin: 18px 0;
+    font-weight: 750;
+}
+
+.page-description {
+    max-width: 650px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #73776f;
+    margin: 0;
+}
+
+#timeline {
+    position: relative;
+    background: #ffffff;
+    padding: 38px 42px 30px;
+    border: 1px solid #e9eae5;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(30, 35, 25, 0.035);
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.timeline-header h2 {
+    font-size: 27px;
+    letter-spacing: -0.8px;
+    margin: 12px 0 8px;
+}
+
+.timeline-description {
+    color: #858980;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.feature-control {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 190px;
+}
+
+.feature-control label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: #777d70;
+}
+
+#feature-select {
+    width: 100%;
+    padding: 11px 36px 11px 13px;
+    font-size: 14px;
+    color: #252922;
+    border: 1px solid #dedfd8;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+}
+
+#feature-select:focus {
+    outline: 2px solid #a5b59a;
+    outline-offset: 2px;
+}
+
+#timeline-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 38px;
+    padding: 0 0 10px;
+    color: #777d70;
+    font-size: 12px;
+}
+
+#reset-brush {
+    padding: 8px 12px;
+    border: 1px solid #e2e4dc;
+    border-radius: 6px;
+    background: #fafbf8;
+    color: #555b50;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#reset-brush:hover {
+    background: #eff2eb;
+    border-color: #cbd2c3;
+}
+
+#timeline-chart {
+    display: block;
+    width: 100%;
+    height: 450px;
+    overflow: visible;
+}
+
+.axis text {
+    font-size: 11px;
+    fill: #858980;
+}
+
+.axis path,
+.axis line {
+    stroke: #e7e9e3;
+}
+
+#timeline-tooltip {
+    position: fixed;
+    display: none;
+    background: #252a23;
+    color: #ffffff;
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.8;
+    pointer-events: none;
+    z-index: 1000;
+    min-width: 190px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+#timeline-tooltip strong {
+    font-size: 14px;
+}
+
+#timeline-tooltip .low-sample {
+    color: #f5ce78;
+}
+
+footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #999d93;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 35px 18px;
+    }
+
+    .page-header {
+        margin-bottom: 35px;
+    }
+
+    #timeline {
+        padding: 25px 16px 20px;
+    }
+
+    .timeline-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .feature-control {
+        width: 100%;
+    }
+
+    #timeline-chart {
+        height: 360px;
+    }
+
+    .page-header h1 {
+        letter-spacing: -1.5px;
+    }
+}
+
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid #dedfd8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #454a40;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#theme-toggle:hover {
+    background: #eff2eb;
+    border-color: #cbd2c3;
+}
+
+#theme-icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
+@media (max-width: 500px) {
+    .header-top {
+        align-items: flex-start;
+    }
+
+    #theme-toggle {
+        flex-shrink: 0;
+    }
+}
+
+
+body.dark-mode {
+    background: #171a17;
+    color: #e8ebe5;
+}
+
+.dark-mode .eyebrow,
+.dark-mode .section-label,
+.dark-mode .timeline-description,
+.dark-mode .page-description {
+    color: #a0a99a;
+}
+
+.dark-mode #timeline {
+    background: #222722;
+    border-color: #343c33;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.dark-mode #theme-toggle {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+.dark-mode #theme-toggle:hover {
+    background: #354034;
+}
+
+.dark-mode #feature-select {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+.dark-mode #reset-brush {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+.dark-mode #reset-brush:hover {
+    background: #354034;
+}
+
+.dark-mode #timeline-controls,
+.dark-mode #selected-range {
+    color: #a0a99a;
+}
+
+.dark-mode footer {
+    color: #777f73;
+}
+
+
+.dark-mode #timeline-chart text {
+    fill: #d0d8ca;
+}
+
+.dark-mode #timeline-chart .axis text {
+    fill: #aeb8a6;
+}
+
+.dark-mode #timeline-chart .axis path,
+.dark-mode #timeline-chart .axis line {
+    stroke: #596456;
+}
+
+.dark-mode #timeline-chart .brush .selection {
+    fill: #a7c58e;
+    stroke: #c1d8ad;
+}
+
+.dark-mode #timeline-chart .brush .handle {
+    fill: #c1d8ad;
+    stroke: #222722;
+}
+
+.dark-mode #timeline-tooltip {
+    background: #354034;
+    color: #ffffff;
+    border: 1px solid #53634d;
+}
+
+
+.timeline-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#zoom-in,
+#zoom-out {
+    cursor: pointer;
+}
+
+#reset-zoom {
+    padding: 8px 12px;
+    border: 1px solid #e2e4dc;
+    border-radius: 6px;
+    background: #fafbf8;
+    color: #555b50;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#reset-zoom:hover {
+    background: #eff2eb;
+    border-color: #cbd2c3;
+}
+
+.dark-mode #reset-zoom {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+.dark-mode #reset-zoom:hover {
+    background: #354034;
+}
+
