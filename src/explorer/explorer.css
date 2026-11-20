@@ -1,0 +1,204 @@
+/* View 4: song explorer.
+   Styled to match the timeline card (sage palette, light + dark mode). */
+
+#explorer {
+    --ex-ring: #20231f;
+    --ex-accent: #5c7f47;
+
+    position: relative;
+    margin-top: 32px;
+    background: #ffffff;
+    padding: 38px 42px 30px;
+    border: 1px solid #e9eae5;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(30, 35, 25, 0.035);
+}
+
+.dark-mode #explorer {
+    --ex-ring: #f1f4ec;
+    --ex-accent: #a7c58e;
+
+    background: #222722;
+    border-color: #343c33;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+#explorer h2 {
+    font-size: 27px;
+    letter-spacing: -0.8px;
+    margin: 12px 0 8px;
+}
+
+#explorer .view-description {
+    color: #858980;
+    font-size: 14px;
+    margin: 0 0 18px;
+    line-height: 1.6;
+}
+
+.dark-mode #explorer .section-label,
+.dark-mode #explorer .view-description {
+    color: #a0a99a;
+}
+
+#explorer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 24px;
+    margin-bottom: 12px;
+}
+
+#explorer-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 190px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: #777d70;
+}
+
+#explorer-controls select {
+    width: 100%;
+    padding: 11px 36px 11px 13px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: normal;
+    color: #252922;
+    border: 1px solid #dedfd8;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+}
+
+#explorer-controls select:focus {
+    outline: 2px solid #a5b59a;
+    outline-offset: 2px;
+}
+
+.dark-mode #explorer-controls label {
+    color: #a0a99a;
+}
+
+.dark-mode #explorer-controls select {
+    background: #293129;
+    color: #e8ebe5;
+    border-color: #414b3e;
+}
+
+#explorer-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ex-accent);
+    padding-bottom: 11px;
+}
+
+#explorer-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #777d70;
+    margin: 6px 0 8px;
+}
+
+.dark-mode #explorer-legend {
+    color: #a0a99a;
+}
+
+#explorer-colorbar {
+    display: inline-block;
+    width: 140px;
+    height: 10px;
+    border-radius: 5px;
+    border: 1px solid #dedfd8;
+}
+
+.dark-mode #explorer-colorbar {
+    border-color: #414b3e;
+}
+
+#explorer-plot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1100 / 480;
+}
+
+#explorer-canvas,
+#explorer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* The svg only draws axes and the hover ring, so the mouse should pass through to the canvas. */
+#explorer-overlay {
+    pointer-events: none;
+}
+
+#explorer-overlay #explorer-ring {
+    stroke: var(--ex-ring);
+}
+
+.dark-mode #explorer-overlay text {
+    fill: #d0d8ca;
+}
+
+.dark-mode #explorer-overlay .axis text {
+    fill: #aeb8a6;
+}
+
+.dark-mode #explorer-overlay .axis path,
+.dark-mode #explorer-overlay .axis line {
+    stroke: #596456;
+}
+
+#explorer-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #858980;
+}
+
+.dark-mode #explorer-note {
+    color: #8f978a;
+}
+
+#explorer-tooltip {
+    position: fixed;
+    display: none;
+    background: #252a23;
+    color: #ffffff;
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.7;
+    pointer-events: none;
+    z-index: 1000;
+    min-width: 200px;
+    max-width: 280px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.dark-mode #explorer-tooltip {
+    background: #354034;
+    border: 1px solid #53634d;
+}
+
+#explorer-tooltip strong {
+    font-size: 14px;
+}
+
+#explorer-tooltip .hint {
+    color: #c1d8ad;
+}
+
+@media (max-width: 700px) {
+    #explorer {
+        padding: 25px 16px 20px;
+    }
+}

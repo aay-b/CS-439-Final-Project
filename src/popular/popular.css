@@ -1,0 +1,158 @@
+/* View 3: popular vs. everything else.
+   Styled to match the timeline card (sage palette, light + dark mode). */
+
+#popular {
+    /* colors used by the chart; dark mode swaps them below */
+    --pop-top: #3f9a2c;
+    --pop-rest: #20241f;
+    --pop-guide: #8a8f84;
+    --pop-shade: #8b9b7d;
+    --pop-dot-edge: #ffffff;
+    --pop-summary: #5c7f47;
+
+    position: relative;
+    margin-top: 32px;
+    background: #ffffff;
+    padding: 38px 42px 30px;
+    border: 1px solid #e9eae5;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(30, 35, 25, 0.035);
+}
+
+.dark-mode #popular {
+    --pop-top: #8fd45a;
+    --pop-rest: #ffffff;
+    --pop-guide: #8f978a;
+    --pop-shade: #a7c58e;
+    --pop-dot-edge: #222722;
+    --pop-summary: #a7c58e;
+
+    background: #222722;
+    border-color: #343c33;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+#popular h2 {
+    font-size: 27px;
+    letter-spacing: -0.8px;
+    margin: 12px 0 8px;
+}
+
+#popular .view-description {
+    color: #858980;
+    font-size: 14px;
+    margin: 0 0 18px;
+    line-height: 1.6;
+}
+
+.dark-mode #popular .section-label,
+.dark-mode #popular .view-description {
+    color: #a0a99a;
+}
+
+#popular-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    font-size: 12px;
+    color: #555b50;
+}
+
+.dark-mode #popular-legend {
+    color: #d0d8ca;
+}
+
+#popular-legend .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#popular-legend .swatch {
+    display: inline-block;
+    width: 26px;
+    height: 0;
+    border-top: 3px solid;
+}
+
+#popular-legend .swatch.popular { border-color: var(--pop-top); }
+#popular-legend .swatch.rest { border-color: var(--pop-rest); }
+#popular-legend .swatch.dashed {
+    border-top-style: dashed;
+    border-color: var(--pop-rest);
+}
+
+#popular-summary {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pop-summary);
+    margin: 14px 0 0;
+    min-height: 20px;
+}
+
+#popular-chart {
+    display: block;
+    width: 100%;
+    height: 380px;
+    overflow: visible;
+}
+
+/* lines and marks inside the chart */
+#popular-chart .line-popular { stroke: var(--pop-top); }
+#popular-chart .line-rest { stroke: var(--pop-rest); }
+#popular-chart .brushed-span { fill: var(--pop-shade); opacity: 0.2; }
+#popular-chart .guide { stroke: var(--pop-guide); }
+#popular-chart .dot-popular { fill: var(--pop-top); stroke: var(--pop-dot-edge); }
+#popular-chart .dot-rest { fill: var(--pop-rest); stroke: var(--pop-dot-edge); }
+
+.dark-mode #popular-chart text {
+    fill: #d0d8ca;
+}
+
+.dark-mode #popular-chart .axis text {
+    fill: #aeb8a6;
+}
+
+.dark-mode #popular-chart .axis path,
+.dark-mode #popular-chart .axis line {
+    stroke: #596456;
+}
+
+#popular-tooltip {
+    position: fixed;
+    display: none;
+    background: #252a23;
+    color: #ffffff;
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.8;
+    pointer-events: none;
+    z-index: 1000;
+    min-width: 200px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.dark-mode #popular-tooltip {
+    background: #354034;
+    border: 1px solid #53634d;
+}
+
+#popular-tooltip strong {
+    font-size: 14px;
+}
+
+#popular-tooltip .low-sample {
+    color: #f5ce78;
+}
+
+@media (max-width: 700px) {
+    #popular {
+        padding: 25px 16px 20px;
+    }
+
+    #popular-chart {
+        height: 300px;
+    }
+}
