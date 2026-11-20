@@ -1,4 +1,6 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+import { initPopular } from "./popular/popular.js";
+import { initExplorer } from "./explorer/explorer.js";
 
 async function loadData() {
     const data = await d3.json("data/processed/yearly_summary.json");
@@ -379,3 +381,5 @@ themeToggle.addEventListener("click", () => {
 });
 
 loadData();
+initPopular();
+initExplorer();
