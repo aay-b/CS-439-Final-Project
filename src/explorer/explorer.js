@@ -87,8 +87,10 @@ export async function initExplorer() {
     let color;
 
     function updateColors() {
-        const dark = document.body.classList.contains("dark-mode");
-        const [low, high] = dark ? ["#4a5a45", "#d4e8c2"] : ["#c9dbb8", "#3e5a2e"];
+        // The ramp's two ends are CSS variables in explorer.css (--ex-pop-low/high).
+        const styles = getComputedStyle(root.node());
+        const low = styles.getPropertyValue("--ex-pop-low").trim() || "#c9dbb8";
+        const high = styles.getPropertyValue("--ex-pop-high").trim() || "#3e5a2e";
         color = d3.scaleLinear().domain([0, maxPopularity]).range([low, high]).clamp(true);
 
         // Rebuild the little color bar in the legend.
