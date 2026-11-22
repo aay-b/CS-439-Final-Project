@@ -1,6 +1,7 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import { initPopular } from "./popular/popular.js";
 import { initExplorer } from "./explorer/explorer.js";
+import { getState, setFeature, setRange } from "./state.js";
 
 async function loadData() {
     const data = await d3.json("data/processed/yearly_summary.json");
@@ -13,12 +14,33 @@ async function loadData() {
         .attr("value", d => d[0])
         .text(d => d[1].label);
 
-    featureSelect.property("value", "energy");
+    featureSelect.property("value", getState().feature);
 
-    drawTimeline(data.years, "energy", data.features);
+    drawTimeline(data.years, getState().feature, data.features);
 
-    featureSelect.on("change", function () {
+    // A native listener (not d3's .on) so it doesn't replace the listeners the
+    // other views add to the same dropdown.
+    featureSelect.node().addEventListener("change", function () {
+        setFeature(this.value);
         drawTimeline(data.years, this.value, data.features);
+    });
+
+    setupSelectionBar(data.features);
+}
+
+// The bar at the top of the page that always shows the current feature and years.
+function setupSelectionBar(features) {
+    const render = ({ feature, range }) => {
+        d3.select("#bar-feature").text(features[feature]?.label ?? feature);
+        d3.select("#bar-years").text(range ? `${range.startYear}–${range.endYear}` : "All years");
+        d3.select("#bar-clear").property("hidden", !range);
+    };
+
+    render(getState());
+    window.addEventListener("dashboardstatechange", event => render(event.detail));
+
+    d3.select("#bar-clear").on("click", () => {
+        document.getElementById("reset-brush").click();
     });
 }
 
@@ -73,6 +95,7 @@ function drawTimeline(years, feature, features) {
             plot.select(".median-path").attr("d", line.x(d => newXScale(d.year)));
             plot.select(".track-bars")
                 .attr("transform", `translate(${event.transform.x}, 0) scale(${event.transform.k}, 1)`);
+            placeBrush();
         });
 
     const xScale = d3.scaleLinear()
@@ -126,8 +149,6 @@ function drawTimeline(years, feature, features) {
     plot.append("path")
         .datum(years)
         .attr("class", "area-path")
-        .attr("fill", "#a8b99a")
-        .attr("opacity", 0.42)
         .attr("d", area);
 
     const line = d3.line()
@@ -137,26 +158,21 @@ function drawTimeline(years, feature, features) {
     plot.append("path")
         .datum(years)
         .attr("class", "median-path")
-        .attr("fill", "none")
-        .attr("stroke", "#a7c58e")
-        .attr("stroke-width", 2.8)
         .attr("stroke-linejoin", "round")
         .attr("stroke-linecap", "round")
         .attr("d", line);
     
     const focus = chart.append("g")
+        .attr("class", "timeline-focus")
         .style("display", "none");
 
     focus.append("line")
-        .attr("stroke", "#666")
         .attr("stroke-dasharray", "4,4")
         .attr("y1", 0)
         .attr("y2", plotHeight);
 
     focus.append("circle")
         .attr("r", 5)
-        .attr("fill", "#a7c58e")
-        .attr("stroke", "white")
         .attr("stroke-width", 2);
 
     const tooltip = d3.select("#timeline-tooltip");
@@ -260,10 +276,9 @@ function drawTimeline(years, feature, features) {
     const stripHeight = 50;
 
     chart.append("text")
+        .attr("class", "strip-label")
         .attr("x", 0)
         .attr("y", stripTop - 8)
-        .attr("font-size", 11)
-        .attr("fill", "#666")
         .text("Tracks per year");
 
     const trackBars = plot.append("g")
@@ -278,16 +293,13 @@ function drawTimeline(years, feature, features) {
         .attr("y", d => stripTop + stripHeight - countScale(d.n))
         .attr("width", barScale.bandwidth())
         .attr("height", d => countScale(d.n))
-        .attr("fill", "#9ca3af")
-        .attr("opacity", d => d.low_sample ? 0.25 : 0.8);
+        .classed("is-low-sample", d => d.low_sample);
         
     const rangeLabel = chart.append("text")
+        .attr("class", "range-label")
         .attr("x", chartWidth)
         .attr("y", stripTop - 8)
-        .attr("text-anchor", "end")
-        .attr("font-size", 11)
-        .attr("fill", "#2563eb")
-        .text("Drag to select years");
+        .attr("text-anchor", "end");
 
     const brush = d3.brushX()
         .extent([
@@ -295,32 +307,20 @@ function drawTimeline(years, feature, features) {
             [chartWidth, stripHeight]
         ])
         .on("end", function (event) {
+            // Moves made from code (restoring the brush after a redraw or a zoom) have
+            // no sourceEvent; only a real drag or click should change the selection.
+            if (!event.sourceEvent) return;
+
             if (!event.selection) {
-                rangeLabel.text("Drag to select years");
-
-                d3.select("#selected-range")
-                    .text("No years selected");
-
-                window.dispatchEvent(new CustomEvent("yearrangechange", {
-                    detail: { startYear: null, endYear: null }
-                }));
-
+                setRange(null, null);
                 return;
             }
 
-            const [start, end] = event.selection.map(xScale.invert);
+            // Convert with the zoomed scale so the years match what is on screen.
+            const [startYear, endYear] = event.selection
+                .map(px => Math.round(currentXScale.invert(px)));
 
-            const startYear = Math.round(start);
-            const endYear = Math.round(end);
-
-            rangeLabel.text(`${startYear}–${endYear}`);
-
-            d3.select("#selected-range")
-                .text(`Selected: ${startYear}–${endYear}`);
-
-            window.dispatchEvent(new CustomEvent("yearrangechange", {
-                detail: { startYear, endYear }
-            }));
+            setRange(startYear, endYear);
         });
 
     const brushGroup = chart.append("g")
@@ -328,10 +328,44 @@ function drawTimeline(years, feature, features) {
         .attr("transform", `translate(0, ${stripTop})`)
         .call(brush);
 
-    d3.select("#reset-brush")
-        .on("click", function () {
+    // Draw the brush over the selected years using the current (possibly zoomed) scale.
+    function placeBrush() {
+        const range = getState().range;
+        if (!range) {
             brushGroup.call(brush.move, null);
-        });
+            return;
+        }
+        const left = Math.max(0, currentXScale(range.startYear));
+        const right = Math.min(chartWidth, currentXScale(range.endYear));
+        // A single selected year still gets a visible sliver; a range zoomed fully
+        // out of view hides the brush but keeps the selection.
+        if (right < 0 || left > chartWidth || right < left) {
+            brushGroup.call(brush.move, null);
+        } else {
+            brushGroup.call(brush.move, [left, Math.max(right, Math.min(chartWidth, left + 3))]);
+        }
+    }
+
+    // Brush position and labels both follow the shared state, so a range set from
+    // anywhere (the selection bar, another view) shows up here too.
+    function showRange() {
+        placeBrush();
+        const range = getState().range;
+        rangeLabel.text(range ? `${range.startYear}–${range.endYear}` : "Drag to select years");
+        d3.select("#selected-range")
+            .text(range ? `Selected: ${range.startYear}–${range.endYear}` : "No years selected");
+    }
+
+    // Keep the labels in sync with the shared state. Removed again on the next redraw.
+    window.removeEventListener("dashboardstatechange", drawTimeline.onState);
+    drawTimeline.onState = showRange;
+    window.addEventListener("dashboardstatechange", showRange);
+
+    // A feature change redraws the chart, so put the existing selection back.
+    showRange();
+
+    d3.select("#reset-brush")
+        .on("click", () => setRange(null, null));
 
     chart.append("text")
         .attr("x", chartWidth / 2)

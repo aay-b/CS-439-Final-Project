@@ -1,24 +1,22 @@
 /* Decade fingerprint small multiples */
-:root {
-  --fp-accent: #a7c58e;
-  --fp-accent-fill: rgba(167, 197, 142, 0.45);
-  --fp-accent-stroke: #5f8a43;
-  --fp-muted: #9ca3af;
-  --fp-ink: #222;
-  --fp-ink-soft: #666;
-  --fp-grid: #d9dce1;
-  --fp-panel-bg: #fff;
-  --fp-panel-border: #e3e5e8;
+/* Mapped onto the shared tokens in style.css so this view matches the others. */
+#fingerprint {
+  --fp-accent: var(--accent);
+  --fp-accent-fill: color-mix(in srgb, var(--accent) 45%, transparent);
+  --fp-accent-stroke: var(--accent-strong);
+  --fp-muted: var(--neutral-mark);
+  --fp-ink: var(--text);
+  --fp-ink-soft: var(--text-subtle);
+  --fp-grid: var(--axis-line);
+  --fp-panel-bg: var(--surface-raised);
+  --fp-panel-border: var(--border);
 }
 
-body.dark-mode {
-  --fp-accent-fill: rgba(167, 197, 142, 0.4);
-  --fp-accent-stroke: #a7c58e;
-  --fp-ink: #eee;
-  --fp-ink-soft: #aaa;
-  --fp-grid: #3a3d42;
-  --fp-panel-bg: #1a1a1a;
-  --fp-panel-border: #333;
+.fingerprint-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
 }
 
 #fingerprint-status {
@@ -37,7 +35,7 @@ body.dark-mode {
 .fp-panel {
   background: var(--fp-panel-bg);
   border: 1px solid var(--fp-panel-border);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 10px 10px 4px;
   cursor: pointer;
   color: var(--fp-ink);
@@ -121,18 +119,6 @@ body.dark-mode {
   fill: var(--fp-ink);
 }
 
-#fingerprint-tooltip {
-  position: fixed;
-  display: none;
-  pointer-events: none;
-  background: #fff;
-  color: #222;
-  border: 1px solid #ccc;
-  padding: 8px;
-  font-size: 12px;
-  z-index: 10;
-}
-
-.low-sample {
-  color: #c2410c;
+.fp-meta .low-sample {
+  color: var(--warning);
 }

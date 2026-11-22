@@ -14,8 +14,8 @@
     <div id="app">
         <header class="page-header">
             <div class="header-top">
-                <div class="eyebrow">SPOTIFY DATA EXPLORATION · 1921—2020</div>
-                <button id="theme-toggle" aria-label="Switch to dark mode">
+                <div class="eyebrow">SPOTIFY DATA EXPLORATION · 1922–2020</div>
+                <button id="theme-toggle" class="btn" aria-label="Switch to dark mode">
                     <span id="theme-icon">☾</span>
                     <span id="theme-label">Dark mode</span>
                 </button>
@@ -25,10 +25,29 @@
                 A century of recorded music, explored through the sounds,
                 moods and characteristics of over 490,000 tracks.
             </p>
+            <p class="page-howto">
+                Pick an audio feature and drag across the timeline to select years.
+                Every view below updates to match.
+            </p>
         </header>
 
+        <!-- Stays at the top of the screen so the current selection is always visible. -->
+        <div id="selection-bar" role="region" aria-label="Current selection">
+            <nav class="view-nav" aria-label="Views">
+                <a href="#timeline">01 Timeline</a>
+                <a href="#fingerprint">02 Decades</a>
+                <a href="#popular">03 Popular</a>
+                <a href="#explorer">04 Songs</a>
+            </nav>
+            <div class="selection-summary" aria-live="polite">
+                <span class="selection-item">Feature: <strong id="bar-feature">Energy</strong></span>
+                <span class="selection-item">Years: <strong id="bar-years">All years</strong></span>
+                <button id="bar-clear" class="btn btn-small" hidden>Clear years</button>
+            </div>
+        </div>
+
         <main>
-            <section id="timeline">
+            <section id="timeline" class="view-card">
                 <div class="timeline-header">
                     <div>
                         <div class="section-label">01 / CENTURY OVERVIEW</div>
@@ -47,29 +66,39 @@
                 <div id="timeline-controls">
                     <span id="selected-range">No years selected</span>
                     <div class="timeline-actions">
-                        <button id="zoom-in" aria-label="Zoom in">+</button>
-                        <button id="zoom-out" aria-label="Zoom out">−</button>
-                        <button id="reset-zoom">Reset zoom</button>
-                        <button id="reset-brush">Reset selection</button>
+                        <button id="zoom-in" class="btn btn-icon" aria-label="Zoom in">+</button>
+                        <button id="zoom-out" class="btn btn-icon" aria-label="Zoom out">−</button>
+                        <button id="reset-zoom" class="btn">Reset zoom</button>
+                        <button id="reset-brush" class="btn">Reset selection</button>
                     </div>
                 </div>
 
                 <svg id="timeline-chart"></svg>
-                <div id="timeline-tooltip"></div>
-
-                <h2>Decade fingerprints</h2>
-                <button id="fingerprint-clear">Clear pinned decades</button>
-                <span id="fingerprint-status"></span>
-                <div id="fingerprint-chart"></div>
-                <div id="fingerprint-tooltip"></div>
+                <div id="timeline-tooltip" class="tooltip"></div>
             </section>
 
-            <section id="popular">
+            <section id="fingerprint" class="view-card">
+                <div class="section-label">02 / DECADE FINGERPRINT</div>
+                <h2>Decade Fingerprints</h2>
+                <p class="view-description">
+                    Each shape shows a decade's median value for every audio feature.
+                    Decades in the years selected on the timeline are highlighted, and
+                    clicking a decade pins it for comparison.
+                </p>
+                <div class="fingerprint-controls">
+                    <button id="fingerprint-clear" class="btn">Clear pinned decades</button>
+                    <span id="fingerprint-status"></span>
+                </div>
+                <div id="fingerprint-chart"></div>
+                <div id="fingerprint-tooltip" class="tooltip"></div>
+            </section>
+
+            <section id="popular" class="view-card">
                 <div class="section-label">03 / POPULAR VS. EVERYTHING ELSE</div>
                 <h2 id="popular-title">Popular vs. Everything Else</h2>
                 <p class="view-description">
                     Do the most popular songs of each year sound different from the rest?
-                    Uses the audio feature selected above.
+                    Uses the audio feature selected on the timeline.
                 </p>
                 <div id="popular-legend">
                     <span class="legend-item"><span class="swatch popular"></span>Top 10% most popular songs of each year</span>
@@ -78,10 +107,10 @@
                 </div>
                 <p id="popular-summary"></p>
                 <svg id="popular-chart"></svg>
-                <div id="popular-tooltip"></div>
+                <div id="popular-tooltip" class="tooltip"></div>
             </section>
 
-            <section id="explorer">
+            <section id="explorer" class="view-card">
                 <div class="section-label">04 / SONG EXPLORER</div>
                 <h2 id="explorer-title">Song Explorer</h2>
                 <p class="view-description">
@@ -103,12 +132,13 @@
                     <svg id="explorer-overlay"></svg>
                 </div>
                 <p id="explorer-note"></p>
-                <div id="explorer-tooltip"></div>
+                <div id="explorer-tooltip" class="tooltip"></div>
             </section>
         </main>
 
         <footer>
             <p>DATA SOURCE: SPOTIFY DATASET 1921–2020 · KAGGLE</p>
+            <p>CS 439 FINAL PROJECT · AAYUSH BHALERAO, ARSHMEET SODHI, DULITH POLPITIYA, DANIEL BRAGANZA, CORBETT PAPASTATHIS</p>
         </footer>
     </div>
 

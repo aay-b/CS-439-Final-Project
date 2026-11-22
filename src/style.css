@@ -1,13 +1,94 @@
+/* Shared page styles for the whole dashboard.
+   Colors, type and spacing are defined once here as CSS variables; dark mode swaps
+   the values on body.dark-mode. Each view's own stylesheet handles its chart. */
+
+:root {
+    --bg: #f7f7f4;
+    --surface: #ffffff;
+    --surface-raised: #fafbf8;
+    --border: #e9eae5;
+    --border-strong: #dedfd8;
+    --hover: #eff2eb;
+    --hover-border: #cbd2c3;
+
+    --text: #20231f;
+    --text-muted: #73776f;
+    --text-subtle: #858980;
+    --label: #777d70;
+
+    --accent: #a7c58e;          /* sage: median lines, highlights */
+    --accent-strong: #5c7f47;   /* text and outlines on light surfaces */
+    --accent-band: #a8b99a;     /* interquartile shading */
+    --neutral-mark: #9ca3af;    /* bars, unselected shapes */
+    --warning: #c2410c;
+
+    --axis-text: #858980;
+    --axis-line: #e7e9e3;
+    --chart-text: #20231f;
+
+    --tooltip-bg: #252a23;
+    --tooltip-text: #ffffff;
+    --tooltip-border: transparent;
+    --tooltip-warning: #f5ce78;
+
+    --shadow: 0 8px 30px rgba(30, 35, 25, 0.035);
+    --radius-card: 16px;
+    --radius-control: 7px;
+    --card-padding: 38px 42px 30px;
+    --gap-section: 32px;
+
+    --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    color-scheme: light;
+}
+
+body.dark-mode {
+    --bg: #171a17;
+    --surface: #222722;
+    --surface-raised: #293129;
+    --border: #343c33;
+    --border-strong: #414b3e;
+    --hover: #354034;
+    --hover-border: #53634d;
+
+    --text: #e8ebe5;
+    --text-muted: #a0a99a;
+    --text-subtle: #a0a99a;
+    --label: #a0a99a;
+
+    --accent: #a7c58e;
+    --accent-strong: #a7c58e;
+    --accent-band: #a8b99a;
+    --neutral-mark: #7d867a;
+    --warning: #f5ce78;
+
+    --axis-text: #aeb8a6;
+    --axis-line: #596456;
+    --chart-text: #d0d8ca;
+
+    --tooltip-bg: #354034;
+    --tooltip-text: #ffffff;
+    --tooltip-border: #53634d;
+
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+    color-scheme: dark;
+}
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font);
     margin: 0;
     padding: 56px 6%;
-    background: #f7f7f4;
-    color: #20231f;
+    background: var(--bg);
+    color: var(--text);
 }
 
 #app {
@@ -15,9 +96,18 @@ body {
     margin: 0 auto;
 }
 
+/* ---------- Header ---------- */
+
 .page-header {
     max-width: 850px;
-    margin: 0 auto 54px;
+    margin: 0 auto 36px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
 .eyebrow,
@@ -25,7 +115,7 @@ body {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.8px;
-    color: #777d70;
+    color: var(--label);
 }
 
 .page-header h1 {
@@ -40,38 +130,163 @@ body {
     max-width: 650px;
     font-size: 17px;
     line-height: 1.7;
-    color: #73776f;
+    color: var(--text-muted);
     margin: 0;
 }
 
-#timeline {
-    position: relative;
-    background: #ffffff;
-    padding: 38px 42px 30px;
-    border: 1px solid #e9eae5;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(30, 35, 25, 0.035);
+.page-howto {
+    max-width: 650px;
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--accent-strong);
+    font-weight: 600;
 }
 
-.timeline-header {
+/* ---------- Selection bar (sticky) ---------- */
+
+#selection-bar {
+    position: sticky;
+    top: 0;
+    z-index: 500;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-end;
-    gap: 30px;
-    margin-bottom: 28px;
+    gap: 10px 24px;
+    margin: 0 0 var(--gap-section);
+    padding: 12px 18px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
-.timeline-header h2 {
+.view-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+}
+
+.view-nav a {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--label);
+    text-decoration: none;
+}
+
+.view-nav a:hover,
+.view-nav a:focus-visible {
+    color: var(--accent-strong);
+}
+
+.selection-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.selection-summary strong {
+    color: var(--text);
+}
+
+/* ---------- View cards ---------- */
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-section);
+}
+
+/* Sections can be jumped to from the nav; leave room for the sticky bar. */
+.view-card {
+    position: relative;
+    scroll-margin-top: 90px;
+    background: var(--surface);
+    padding: var(--card-padding);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    color: var(--text);
+}
+
+/* The view stylesheets add their own top margin; the flex gap handles spacing now. */
+main > .view-card {
+    margin-top: 0;
+}
+
+.view-card h2 {
     font-size: 27px;
     letter-spacing: -0.8px;
     margin: 12px 0 8px;
 }
 
+.view-description,
 .timeline-description {
-    color: #858980;
+    color: var(--text-subtle);
     font-size: 14px;
-    margin: 0;
+    margin: 0 0 18px;
     line-height: 1.6;
+}
+
+/* ---------- Controls ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface-raised);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--hover);
+    border-color: var(--hover-border);
+}
+
+.btn:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+}
+
+.btn-icon {
+    width: 32px;
+    padding: 6px 0;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.btn-small {
+    padding: 5px 10px;
+}
+
+.btn[hidden] {
+    display: none;
+}
+
+#theme-toggle {
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#theme-icon {
+    font-size: 17px;
+    line-height: 1;
 }
 
 .feature-control {
@@ -85,74 +300,133 @@ body {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.3px;
-    color: #777d70;
+    color: var(--label);
 }
 
 #feature-select {
     width: 100%;
     padding: 11px 36px 11px 13px;
     font-size: 14px;
-    color: #252922;
-    border: 1px solid #dedfd8;
-    border-radius: 7px;
-    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface);
     cursor: pointer;
 }
 
-#feature-select:focus {
-    outline: 2px solid #a5b59a;
-    outline-offset: 2px;
+/* The view stylesheets style their own selects; this keeps them on the shared colors. */
+.view-card select {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border-strong);
+}
+
+/* ---------- Timeline (view 1) ---------- */
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.timeline-description {
+    margin: 0;
 }
 
 #timeline-controls {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     min-height: 38px;
     padding: 0 0 10px;
-    color: #777d70;
+    color: var(--label);
     font-size: 12px;
 }
 
-#reset-brush {
-    padding: 8px 12px;
-    border: 1px solid #e2e4dc;
-    border-radius: 6px;
-    background: #fafbf8;
-    color: #555b50;
-    font-size: 12px;
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-#reset-brush:hover {
-    background: #eff2eb;
-    border-color: #cbd2c3;
+.timeline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
 }
 
 #timeline-chart {
     display: block;
     width: 100%;
-    height: 450px;
+    height: auto;
+    aspect-ratio: 1100 / 450;
     overflow: visible;
 }
 
+#timeline-chart text {
+    fill: var(--chart-text);
+}
+
+#timeline-chart .area-path {
+    fill: var(--accent-band);
+    opacity: 0.42;
+}
+
+#timeline-chart .median-path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+#timeline-chart .timeline-focus line {
+    stroke: var(--text-subtle);
+}
+
+#timeline-chart .timeline-focus circle {
+    fill: var(--accent);
+    stroke: var(--surface);
+}
+
+#timeline-chart .track-bar {
+    fill: var(--neutral-mark);
+    opacity: 0.8;
+}
+
+#timeline-chart .track-bar.is-low-sample {
+    opacity: 0.25;
+}
+
+#timeline-chart .strip-label {
+    font-size: 11px;
+    fill: var(--text-subtle);
+}
+
+#timeline-chart .range-label {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--accent-strong);
+}
+
+/* ---------- Shared chart pieces ---------- */
+
 .axis text {
     font-size: 11px;
-    fill: #858980;
+    fill: var(--axis-text);
 }
 
 .axis path,
 .axis line {
-    stroke: #e7e9e3;
+    stroke: var(--axis-line);
 }
 
-#timeline-tooltip {
+.tooltip {
     position: fixed;
     display: none;
-    background: #252a23;
-    color: #ffffff;
+    background: var(--tooltip-bg);
+    color: var(--tooltip-text);
     padding: 13px 16px;
+    border: 1px solid var(--tooltip-border);
     border-radius: 9px;
     font-size: 12px;
     line-height: 1.8;
@@ -162,33 +436,47 @@ body {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
-#timeline-tooltip strong {
+.tooltip strong {
     font-size: 14px;
 }
 
-#timeline-tooltip .low-sample {
-    color: #f5ce78;
+.tooltip .low-sample {
+    color: var(--tooltip-warning);
 }
+
+/* ---------- Footer ---------- */
 
 footer {
     margin-top: 35px;
     text-align: center;
-    color: #999d93;
+    color: var(--text-subtle);
     font-size: 10px;
     letter-spacing: 1.3px;
+    line-height: 1.8;
 }
+
+footer p {
+    margin: 0;
+}
+
+/* ---------- Small screens ---------- */
 
 @media (max-width: 700px) {
     body {
-        padding: 35px 18px;
+        padding: 35px 16px;
+    }
+
+    :root {
+        --card-padding: 25px 16px 20px;
+        --gap-section: 22px;
     }
 
     .page-header {
-        margin-bottom: 35px;
+        margin-bottom: 26px;
     }
 
-    #timeline {
-        padding: 25px 16px 20px;
+    .page-header h1 {
+        letter-spacing: -1.5px;
     }
 
     .timeline-header {
@@ -201,46 +489,13 @@ footer {
         width: 100%;
     }
 
-    #timeline-chart {
-        height: 360px;
+    #selection-bar {
+        padding: 10px 12px;
     }
 
-    .page-header h1 {
-        letter-spacing: -1.5px;
+    .view-nav {
+        gap: 4px 12px;
     }
-}
-
-
-.header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-#theme-toggle {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 14px;
-    border: 1px solid #dedfd8;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #454a40;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-#theme-toggle:hover {
-    background: #eff2eb;
-    border-color: #cbd2c3;
-}
-
-#theme-icon {
-    font-size: 17px;
-    line-height: 1;
 }
 
 @media (max-width: 500px) {
@@ -251,127 +506,21 @@ footer {
     #theme-toggle {
         flex-shrink: 0;
     }
+
+    /* Keep the sticky bar to one line on phones: the selection matters more than the links. */
+    .view-nav {
+        display: none;
+    }
 }
 
-
-body.dark-mode {
-    background: #171a17;
-    color: #e8ebe5;
+/* popular.css and explorer.css give their cards a top margin; the flex gap in
+   <main> already spaces the cards, so cancel it (needs the extra specificity). */
+main > #popular,
+main > #explorer {
+    margin-top: 0;
 }
 
-.dark-mode .eyebrow,
-.dark-mode .section-label,
-.dark-mode .timeline-description,
-.dark-mode .page-description {
-    color: #a0a99a;
+/* "#timeline-chart text" above outranks ".axis text"; keep tick labels on the axis color. */
+#timeline-chart .axis text {
+    fill: var(--axis-text);
 }
-
-.dark-mode #timeline {
-    background: #222722;
-    border-color: #343c33;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-}
-
-.dark-mode #theme-toggle {
-    background: #293129;
-    color: #e8ebe5;
-    border-color: #414b3e;
-}
-
-.dark-mode #theme-toggle:hover {
-    background: #354034;
-}
-
-.dark-mode #feature-select {
-    background: #293129;
-    color: #e8ebe5;
-    border-color: #414b3e;
-}
-
-.dark-mode #reset-brush {
-    background: #293129;
-    color: #e8ebe5;
-    border-color: #414b3e;
-}
-
-.dark-mode #reset-brush:hover {
-    background: #354034;
-}
-
-.dark-mode #timeline-controls,
-.dark-mode #selected-range {
-    color: #a0a99a;
-}
-
-.dark-mode footer {
-    color: #777f73;
-}
-
-
-.dark-mode #timeline-chart text {
-    fill: #d0d8ca;
-}
-
-.dark-mode #timeline-chart .axis text {
-    fill: #aeb8a6;
-}
-
-.dark-mode #timeline-chart .axis path,
-.dark-mode #timeline-chart .axis line {
-    stroke: #596456;
-}
-
-.dark-mode #timeline-chart .brush .selection {
-    fill: #a7c58e;
-    stroke: #c1d8ad;
-}
-
-.dark-mode #timeline-chart .brush .handle {
-    fill: #c1d8ad;
-    stroke: #222722;
-}
-
-.dark-mode #timeline-tooltip {
-    background: #354034;
-    color: #ffffff;
-    border: 1px solid #53634d;
-}
-
-
-.timeline-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-#zoom-in,
-#zoom-out {
-    cursor: pointer;
-}
-
-#reset-zoom {
-    padding: 8px 12px;
-    border: 1px solid #e2e4dc;
-    border-radius: 6px;
-    background: #fafbf8;
-    color: #555b50;
-    font-size: 12px;
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-#reset-zoom:hover {
-    background: #eff2eb;
-    border-color: #cbd2c3;
-}
-
-.dark-mode #reset-zoom {
-    background: #293129;
-    color: #e8ebe5;
-    border-color: #414b3e;
-}
-
-.dark-mode #reset-zoom:hover {
-    background: #354034;
-}
-
