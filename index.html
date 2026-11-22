@@ -6,6 +6,7 @@
     <title>Music Through the Decades</title>
     <link rel="stylesheet" href="src/style.css">
     <link rel="stylesheet" href="src/timeline/timeline.css">
+    <link rel="stylesheet" href="src/fingerprint.css">
     <link rel="stylesheet" href="src/popular/popular.css">
     <link rel="stylesheet" href="src/explorer/explorer.css">
 </head>
@@ -55,6 +56,12 @@
 
                 <svg id="timeline-chart"></svg>
                 <div id="timeline-tooltip"></div>
+
+                <h2>Decade fingerprints</h2>
+                <button id="fingerprint-clear">Clear pinned decades</button>
+                <span id="fingerprint-status"></span>
+                <div id="fingerprint-chart"></div>
+                <div id="fingerprint-tooltip"></div>
             </section>
 
             <section id="popular">
@@ -106,5 +113,6 @@
     </div>
 
     <script type="module" src="src/main.js"></script>
+    <script type="module" src="src/fingerprint.js"></script>
 </body>
 </html>

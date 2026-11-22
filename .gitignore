@@ -224,3 +224,6 @@ __marimo__/
 
 # Raw Kaggle data (too large for GitHub; see data/README.md)
 data/raw/
+
+.idea/
+.DS_Store
