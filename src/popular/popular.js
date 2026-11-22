@@ -110,6 +110,17 @@ export async function initPopular() {
             .attr("class", "axis")
             .call(d3.axisLeft(y).ticks(6));
 
+        // The y axis is fitted to the two lines rather than the feature's full range,
+        // which makes small gaps look bigger. Say so on the chart, and show the full range.
+        const fullRange = unit === "0-1" ? "0 to 1" : null;
+        chart.append("text")
+            .attr("class", "axis-note")
+            .attr("x", 0)
+            .attr("y", -6)
+            .text(`Axis zoomed to fit the two lines (${d3.format(".2~f")(y.domain()[0])} to ` +
+                `${d3.format(".2~f")(y.domain()[1])}${fullRange ? `, full range ${fullRange}` : ""}), ` +
+                "so gaps look larger than on the timeline");
+
         // Shade the years brushed on the timeline (drawn first so lines sit on top).
         if (state.range) {
             const left = Math.max(0, x(state.range.start - 0.5));

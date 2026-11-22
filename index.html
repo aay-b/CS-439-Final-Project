@@ -73,6 +73,12 @@
                     </div>
                 </div>
 
+                <p class="view-legend">
+                    <span class="legend-item"><span class="swatch swatch-line"></span>Median</span>
+                    <span class="legend-item"><span class="swatch swatch-band"></span>Middle 50% of songs</span>
+                    <span class="legend-item"><span class="swatch swatch-dashed"></span>Dashed and faded: fewer than 1,000 tracks that year (less reliable)</span>
+                </p>
+
                 <svg id="timeline-chart"></svg>
                 <div id="timeline-tooltip" class="tooltip"></div>
             </section>
@@ -81,15 +87,28 @@
                 <div class="section-label">02 / DECADE FINGERPRINT</div>
                 <h2>Decade Fingerprints</h2>
                 <p class="view-description">
-                    Each shape shows a decade's median value for every audio feature.
-                    Decades in the years selected on the timeline are highlighted, and
-                    clicking a decade pins it for comparison.
+                    How each decade compares with the others on every audio feature.
+                    Each feature is scaled across decades: the lowest decade sits at 0
+                    (the center of a shape) and the highest at 1 (the outer ring), so 0
+                    means "lowest of all decades", not zero. Hover a point for the real
+                    median. Decades in the years selected on the timeline are highlighted,
+                    and clicking a decade pins it for comparison.
                 </p>
                 <div class="fingerprint-controls">
+                    <div class="segmented" role="group" aria-label="Fingerprint layout">
+                        <button id="fp-mode-shapes" class="btn" aria-pressed="true">Shapes</button>
+                        <button id="fp-mode-aligned" class="btn" aria-pressed="false">Aligned axes</button>
+                    </div>
                     <button id="fingerprint-clear" class="btn">Clear pinned decades</button>
                     <span id="fingerprint-status"></span>
                 </div>
+                <p class="view-legend">
+                    <span class="legend-item"><span class="swatch swatch-dashed"></span>Dashed outline (Shapes) or hollow dot (Aligned axes): decade with fewer than 10 years of data (less reliable)</span>
+                </p>
                 <div id="fingerprint-chart"></div>
+                <div id="fingerprint-aligned" hidden>
+                    <svg id="fingerprint-aligned-chart" role="img" aria-label="Decades compared on aligned axes"></svg>
+                </div>
                 <div id="fingerprint-tooltip" class="tooltip"></div>
             </section>
 
@@ -103,7 +122,7 @@
                 <div id="popular-legend">
                     <span class="legend-item"><span class="swatch popular"></span>Top 10% most popular songs of each year</span>
                     <span class="legend-item"><span class="swatch rest"></span>All other songs</span>
-                    <span class="legend-item"><span class="swatch dashed"></span>Dashed: fewer than 1,000 tracks that year (less reliable)</span>
+                    <span class="legend-item"><span class="swatch dashed"></span>Dashed and faded: fewer than 1,000 tracks that year (less reliable)</span>
                 </div>
                 <p id="popular-summary"></p>
                 <svg id="popular-chart"></svg>

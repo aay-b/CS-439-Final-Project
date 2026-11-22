@@ -524,3 +524,79 @@ main > #explorer {
 #timeline-chart .axis text {
     fill: var(--axis-text);
 }
+
+/* ---------- Legends (shared by every view) ---------- */
+
+.view-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.view-legend .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.view-legend .swatch {
+    display: inline-block;
+    width: 26px;
+    height: 0;
+    border-top: 3px solid var(--accent);
+}
+
+.view-legend .swatch-band {
+    height: 10px;
+    border: 0;
+    background: var(--accent-band);
+    opacity: 0.42;
+}
+
+/* Thin data is drawn dashed and faded in every view. */
+.view-legend .swatch-dashed {
+    border-top: 2px dashed var(--text-subtle);
+}
+
+/* ---------- Two-button switch ---------- */
+
+.segmented {
+    display: inline-flex;
+}
+
+.segmented .btn {
+    border-radius: 0;
+}
+
+.segmented .btn:first-child {
+    border-radius: 6px 0 0 6px;
+}
+
+.segmented .btn:last-child {
+    border-radius: 0 6px 6px 0;
+    margin-left: -1px;
+}
+
+.segmented .btn[aria-pressed="true"] {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: var(--surface);
+    font-weight: 600;
+}
+
+/* Low-sample stretch of the timeline's median line. */
+#timeline-chart .median-path.faint {
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+    opacity: 0.45;
+}
+
+#popular-chart .axis-note,
+#timeline-chart .axis-note {
+    font-size: 13px;
+    fill: var(--text-subtle);
+}

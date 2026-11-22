@@ -122,3 +122,80 @@
 .fp-meta .low-sample {
   color: var(--warning);
 }
+
+/* Decades with fewer than 10 years of data are dashed, like low-sample years in the other views. */
+.fp-shape.is-partial {
+  stroke-dasharray: 4 3;
+  fill-opacity: 0.5;
+}
+
+/* ---------- Aligned-axes layout ---------- */
+
+#fingerprint-aligned-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  overflow: visible;
+}
+
+.fp-aligned-rule {
+  stroke: var(--axis-line);
+}
+
+.fp-aligned-label {
+  font-size: 16px;
+  fill: var(--text);
+}
+
+.fp-aligned-note {
+  font-size: 13px;
+  fill: var(--text-subtle);
+}
+
+.fp-aligned-dot {
+  fill: var(--neutral-mark);
+  fill-opacity: 0.55;
+  stroke: var(--surface);
+  stroke-width: 1;
+  cursor: pointer;
+}
+
+.fp-aligned-dot.is-active {
+  fill: var(--dot-color, var(--accent-strong));
+  fill-opacity: 1;
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.fp-aligned-dot.is-partial {
+  fill-opacity: 0;
+  stroke: var(--neutral-mark);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2;
+}
+
+.fp-aligned-dot.is-partial.is-active {
+  stroke: var(--dot-color, var(--accent-strong));
+  stroke-width: 2.5;
+}
+
+.fp-legend-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.fp-aligned-legend {
+  margin-top: 6px;
+}
+
+#fingerprint-chart[hidden],
+#fingerprint-aligned[hidden] {
+  display: none;
+}
+
+#fingerprint-aligned-chart .axis text {
+  font-size: 13px;
+}

@@ -44,6 +44,11 @@ function setupSelectionBar(features) {
     });
 }
 
+// "Median Energy" for 0–1 features, "Median Tempo (BPM)" for ones with a real unit.
+function axisTitle({ label, unit }) {
+    return unit === "0-1" || unit === "0–1" ? `Median ${label}` : `Median ${label} (${unit})`;
+}
+
 function drawTimeline(years, feature, features) {
     const svg = d3.select("#timeline-chart");
 
@@ -92,7 +97,8 @@ function drawTimeline(years, feature, features) {
                     .ticks(10)
             );
             plot.select(".area-path").attr("d", area.x(d => newXScale(d.year)));
-            plot.select(".median-path").attr("d", line.x(d => newXScale(d.year)));
+            plot.select(".median-path.faint").attr("d", lineAll.x(d => newXScale(d.year)));
+            plot.select(".median-path.reliable").attr("d", lineReliable.x(d => newXScale(d.year)));
             plot.select(".track-bars")
                 .attr("transform", `translate(${event.transform.x}, 0) scale(${event.transform.k}, 1)`);
             placeBrush();
@@ -151,16 +157,27 @@ function drawTimeline(years, feature, features) {
         .attr("class", "area-path")
         .attr("d", area);
 
-    const line = d3.line()
+    // The median line is drawn twice, the same way as in the Popular view: a faint
+    // dashed line through every year, then a solid line that skips low-sample years.
+    // So years with fewer than 1,000 tracks show up as dashed, faded stretches.
+    const lineAll = d3.line()
+        .x(d => xScale(d.year))
+        .y(d => yScale(d.median[feature]));
+
+    const lineReliable = d3.line()
+        .defined(d => !d.low_sample)
         .x(d => xScale(d.year))
         .y(d => yScale(d.median[feature]));
 
     plot.append("path")
         .datum(years)
-        .attr("class", "median-path")
-        .attr("stroke-linejoin", "round")
-        .attr("stroke-linecap", "round")
-        .attr("d", line);
+        .attr("class", "median-path faint")
+        .attr("d", lineAll);
+
+    plot.append("path")
+        .datum(years)
+        .attr("class", "median-path reliable")
+        .attr("d", lineReliable);
     
     const focus = chart.append("g")
         .attr("class", "timeline-focus")
@@ -378,7 +395,7 @@ function drawTimeline(years, feature, features) {
         .attr("x", -plotHeight / 2)
         .attr("y", -50)
         .attr("text-anchor", "middle")
-        .text(`Median ${features[feature].label}`);
+        .text(axisTitle(features[feature]));
 
     d3.select("#timeline-title")
         .text(`${features[feature].label} Over Time`);
