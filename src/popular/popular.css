@@ -1,0 +1,81 @@
+/* View 3: popular vs. everything else.
+   Card, headings, axes and tooltip come from the shared styles in src/style.css.
+   This file only sets the chart's own colors, built from the shared tokens. */
+
+#popular {
+    --pop-top: #3f9a2c;          /* top 10% line: brighter than --accent so it stands out */
+    --pop-rest: var(--text);     /* everything-else line */
+    --pop-guide: var(--text-subtle);
+    --pop-shade: var(--accent-strong);
+    --pop-dot-edge: var(--surface);
+    --pop-summary: var(--accent-strong);
+}
+
+.dark-mode #popular {
+    --pop-top: #8fd45a;
+}
+
+#popular-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+#popular-legend .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#popular-legend .swatch {
+    display: inline-block;
+    width: 26px;
+    height: 0;
+    border-top: 3px solid;
+}
+
+#popular-legend .swatch.popular { border-color: var(--pop-top); }
+#popular-legend .swatch.rest { border-color: var(--pop-rest); }
+#popular-legend .swatch.dashed {
+    border-top-style: dashed;
+    border-color: var(--pop-rest);
+}
+
+#popular-summary {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pop-summary);
+    margin: 14px 0 0;
+    min-height: 20px;
+}
+
+#popular-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1100 / 380;
+    overflow: visible;
+}
+
+#popular-chart text {
+    fill: var(--chart-text);
+}
+
+#popular-chart .axis text {
+    fill: var(--axis-text);
+}
+
+/* lines and marks inside the chart */
+#popular-chart .line-popular { stroke: var(--pop-top); }
+#popular-chart .line-rest { stroke: var(--pop-rest); }
+#popular-chart .brushed-span { fill: var(--pop-shade); opacity: 0.2; }
+#popular-chart .guide { stroke: var(--pop-guide); }
+#popular-chart .dot-popular { fill: var(--pop-top); stroke: var(--pop-dot-edge); }
+#popular-chart .dot-rest { fill: var(--pop-rest); stroke: var(--pop-dot-edge); }
+
+#popular-tooltip {
+    min-width: 200px;
+}
